@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>无敌暴龙战士</title>
+    <style>
+        body{background:#1a1a2e;color:#e0e0e0;font-family:sans-serif;margin:0;padding:20px;}
+        .container{max-width:400px;margin:0 auto;}
+        header{text-align:center;margin-bottom:15px;}
+        h1{color:#ff8c00;margin:5px 0;font-size:1.2rem;}
+        .card{background:#2c3e50;border-radius:5px;padding:10px;margin-bottom:10px;}
+        .card h2{color:#ff8c00;margin:0 0 8px 0;font-size:1rem;}
+        .calendar{width:100%;border-collapse:collapse;font-size:0.8rem;}
+        .calendar th,.calendar td{padding:4px;text-align:center;}
+        .calendar th{color:#ff8c00;}
+        .today{background:rgba(255,140,0,0.2);color:#ff8c00;}
+        .nav{display:flex;justify-content:space-between;margin-bottom:8px;}
+        .nav button{background:rgba(255,140,0,0.2);border:1px solid rgba(255,140,0,0.3);color:#ff8c00;padding:2px 5px;border-radius:2px;cursor:pointer;}
+        .task{padding:4px 0;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>无敌暴龙战士</h1>
+            <p style="font-style:italic;opacity:0.8;font-size:0.8rem;">多元宇宙职业者</p >
+        </header>
+        
+        <div class="card">
+            <h2>任务日历</h2>
+            <div class="nav">
+                <button id="prev">←</button>
+                <span id="month">2023年11月</span>
+                <button id="next">→</button>
+            </div>
+            <table class="calendar">
+                <tr><th>日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr>
+                <tbody id="days"></tbody>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h2>今日任务</h2>
+            <div class="task">🐉 星露谷务农</div>
+            <div class="task">🎭 潜入宫殿</div>
+        </div>
+    </div>
+
+    <script>
+        let m = new Date().getMonth();
+        let y = new Date().getFullYear();
+        
+        function genCal() {
+            const days = document.getElementById('days');
+            const month = document.getElementById('month');
+            
+            days.innerHTML = '';
+            month.textContent = `${y}年${m+1}月`;
+            
+            const first = new Date(y, m, 1);
+            const last = new Date(y, m+1, 0);
+            const start = first.getDay();
+            const total = last.getDate();
+            
+            let d = 1;
+            for (let i = 0; i < 6; i++) {
+                const row = document.createElement('tr');
+                for (let j = 0; j < 7; j++) {
+                    const cell = document.createElement('td');
+                    if (i === 0 && j < start || d > total) {
+                        cell.textContent = '';
+                    } else {
+                        cell.textContent = d;
+                        if (d === new Date().getDate() && m === new Date().getMonth() && y === new Date().getFullYear()) {
+                            cell.className = 'today';
+                        }
+                        d++;
+                    }
+                    row.appendChild(cell);
+                }
+                days.appendChild(row);
+                if (d > total) break;
+            }
+        }
+        
+        document.getElementById('prev').addEventListener('click', () => {
+            m--;
+            if (m < 0) { m = 11; y--; }
+            genCal();
+        });
+        
+        document.getElementById('next').addEventListener('click', () => {
+            m++;
+            if (m > 11) { m = 0; y++; }
+            genCal();
+        });
+        
+        genCal();
+    </script>
+</body>
+</html>
